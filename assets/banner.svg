@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">journeywatch</title>
+  <desc id="desc">Local-first synthetic monitoring for multi-step HTTP journeys: checks as code, chained variables, SQLite history, dashboard and signed webhook alerts.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06131d"/>
+      <stop offset="0.55" stop-color="#0a2233"/>
+      <stop offset="1" stop-color="#0c2c3f"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#fb923c"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12364b"/>
+      <stop offset="1" stop-color="#0c2434"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.18" r="0.7">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.24"/>
+      <stop offset="0.6" stop-color="#2dd4bf" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#2dd4bf" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="360" rx="22" fill="url(#bg)"/>
+  <rect width="1280" height="360" rx="22" fill="url(#grid)"/>
+  <rect width="1280" height="360" rx="22" fill="url(#glow)"/>
+  <rect x="1" y="1" width="1278" height="358" rx="22" fill="none" stroke="#1f4258" stroke-width="2"/>
+
+  <!-- Left: brand and title -->
+  <g transform="translate(64 64)">
+    <rect width="60" height="60" rx="15" fill="url(#accent)"/>
+    <text x="30" y="40" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="800" fill="#04212a">jw</text>
+    <text x="80" y="25" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="3" fill="#2dd4bf">LLNZFR / OPEN SOURCE</text>
+    <text x="80" y="52" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#8aa7b5">Local-first synthetic monitoring</text>
+  </g>
+
+  <text x="64" y="190" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="70" font-weight="800" letter-spacing="-2" fill="#e6f1f5">journey<tspan fill="url(#accent)">watch</tspan></text>
+  <text x="66" y="232" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" fill="#b6cfda">Multi-step HTTP journeys as code. Chained variables, SQLite history,</text>
+  <text x="66" y="260" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" fill="#b6cfda">a read-only local dashboard and HMAC-signed webhook alerts.</text>
+
+  <g transform="translate(66 292)">
+    <rect width="142" height="34" rx="17" fill="#2dd4bf" fill-opacity="0.12" stroke="#2dd4bf" stroke-opacity="0.45"/>
+    <text x="71" y="22" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#5eead4">v1.0.0 · PY 3.11+</text>
+    <rect x="154" width="128" height="34" rx="17" fill="#0e2638" stroke="#1f4258"/>
+    <text x="218" y="22" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#b6cfda">STDLIB ONLY</text>
+    <rect x="294" width="78" height="34" rx="17" fill="#0e2638" stroke="#1f4258"/>
+    <text x="333" y="22" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#b6cfda">MIT</text>
+    <rect x="384" width="182" height="34" rx="17" fill="#fb923c" fill-opacity="0.10" stroke="#fb923c" stroke-opacity="0.4"/>
+    <text x="475" y="22" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fdba74">233 AUTOMATED TESTS</text>
+  </g>
+
+  <!-- Right: journey path card -->
+  <g transform="translate(770 54)">
+    <rect width="446" height="252" rx="20" fill="url(#panel)" stroke="#214a61" stroke-width="1.5"/>
+    <rect x="24" y="24" width="398" height="30" rx="9" fill="#081a27" stroke="#16384d"/>
+    <circle cx="41" cy="39" r="4" fill="#f87171" fill-opacity="0.8"/>
+    <circle cx="55" cy="39" r="4" fill="#fbbf24" fill-opacity="0.8"/>
+    <circle cx="69" cy="39" r="4" fill="#34d399" fill-opacity="0.8"/>
+    <text x="86" y="44" font-family="Consolas, Menlo, monospace" font-size="13" fill="#8aa7b5">checks/checkout-journey.yaml</text>
+
+    <!-- connection line -->
+    <path d="M72 98 C 128 98, 128 132, 184 132 S 240 166, 296 166 S 352 200, 408 200" fill="none" stroke="#2dd4bf" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="7 7"/>
+
+    <!-- step nodes -->
+    <g font-family="Consolas, Menlo, monospace" font-size="12.5">
+      <g transform="translate(34 82)">
+        <rect width="104" height="32" rx="9" fill="#0a1d2c" stroke="#2dd4bf" stroke-opacity="0.55"/>
+        <circle cx="15" cy="16" r="5" fill="#34d399"/>
+        <text x="27" y="20" fill="#d7e9ef">login</text>
+        <text x="72" y="20" fill="#5eead4">200</text>
+      </g>
+      <g transform="translate(164 116)">
+        <rect width="118" height="32" rx="9" fill="#0a1d2c" stroke="#2dd4bf" stroke-opacity="0.55"/>
+        <circle cx="15" cy="16" r="5" fill="#34d399"/>
+        <text x="27" y="20" fill="#d7e9ef">create</text>
+        <text x="84" y="20" fill="#5eead4">201</text>
+      </g>
+      <g transform="translate(286 150)">
+        <rect width="112" height="32" rx="9" fill="#0a1d2c" stroke="#2dd4bf" stroke-opacity="0.55"/>
+        <circle cx="15" cy="16" r="5" fill="#34d399"/>
+        <text x="27" y="20" fill="#d7e9ef">verify</text>
+        <text x="82" y="20" fill="#5eead4">200</text>
+      </g>
+      <g transform="translate(330 200)">
+        <rect width="100" height="32" rx="9" fill="#0a1d2c" stroke="#fb923c" stroke-opacity="0.65"/>
+        <circle cx="15" cy="16" r="5" fill="#fb923c"/>
+        <text x="27" y="20" fill="#d7e9ef">cleanup</text>
+      </g>
+    </g>
+
+    <g transform="translate(34 164)">
+      <rect width="188" height="58" rx="12" fill="#081a27" stroke="#16384d"/>
+      <text x="14" y="22" font-family="Consolas, Menlo, monospace" font-size="11.5" fill="#8aa7b5">extract · chain · assert</text>
+      <text x="14" y="42" font-family="Consolas, Menlo, monospace" font-size="12.5" fill="#5eead4">{{ token }} · {{ order_id }}</text>
+    </g>
+
+    <g transform="translate(360 24)">
+      <rect x="0" y="0" width="62" height="24" rx="12" fill="#34d399" fill-opacity="0.15" stroke="#34d399" stroke-opacity="0.5"/>
+      <circle cx="15" cy="12" r="4" fill="#34d399"/>
+      <text x="27" y="16" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#6ee7b7">UP</text>
+    </g>
+  </g>
+
+  <!-- Footer strip -->
+  <g transform="translate(770 326)">
+    <circle cx="6" cy="0" r="5" fill="#2dd4bf"/>
+    <text x="20" y="5" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#8aa7b5">YAML / JSON checks · SQLite WAL · loopback dashboard · signed webhooks</text>
+  </g>
+</svg>

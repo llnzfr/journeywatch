@@ -1,0 +1,131 @@
+# Multi-step checkout journey: login -> create order -> verify -> cleanup.
+# Secrets come from environment variables: DEMO_PASSWORD (default for demo only).
+version: 1
+name: checkout-journey
+description: "Login, create an order, read it back and clean it up through the demo API."
+interval_seconds: 60
+timeout_seconds: 5
+failure_threshold: 2
+success_threshold: 1
+follow_redirects: false
+tags:
+  - shop
+  - critical
+variables:
+  base_url: "${JOURNEY_BASE_URL:-http://127.0.0.1:8089}"
+  email: "demo@example.test"
+  sku: "SKU-TEA-01"
+steps:
+  - id: health
+    name: "Service is healthy"
+    method: GET
+    url: "{{base_url}}/health"
+    expect:
+      status: 200
+      max_duration_ms: 2000
+      json_path:
+        - path: "$.status"
+          equals: "ok"
+          type: string
+        - path: "$.service"
+          exists: true
+    extract:
+      - name: service_name
+        from: json_path
+        path: "$.service"
+  - id: login
+    name: "Demo user can log in"
+    method: POST
+    url: "{{base_url}}/login"
+    headers:
+      Content-Type: "application/json"
+    json:
+      email: "{{email}}"
+      password: "${DEMO_PASSWORD:-demo-password}"
+    expect:
+      status: 200
+      max_duration_ms: 2000
+      json_path:
+        - path: "$.token"
+          type: string
+          exists: true
+        - path: "$.user.id"
+          equals: 42
+        - path: "$.expires_in"
+          not_equals: 0
+        - path: "$.roles"
+          exists: false
+    extract:
+      - name: token
+        from: json_path
+        path: "$.token"
+      - name: user_id
+        from: json_path
+        path: "$.user.id"
+      - name: request_id
+        from: header
+        header: X-Request-Id
+      - name: expires_in
+        from: regex
+        pattern: '"expires_in":([0-9]+)'
+  - id: create_order
+    name: "Authenticated user can create an order"
+    method: POST
+    url: "{{base_url}}/orders"
+    headers:
+      Authorization: "Bearer {{token}}"
+      X-Customer: "{{user_id}}"
+      X-Request-Id: "{{request_id}}"
+    json:
+      customer_id: "{{user_id}}"
+      sku: "{{sku}}"
+      quantity: 2
+    expect:
+      status: 201
+      max_duration_ms: 2000
+      json_path:
+        - path: "$.created"
+          equals: true
+        - path: "$.order.id"
+          type: string
+        - path: "$.order.status"
+          equals: "created"
+    extract:
+      - name: order_id
+        from: json_path
+        path: "$.order.id"
+      - name: order_status
+        from: json_path
+        path: "$.order.status"
+  - id: verify_order
+    name: "Order is readable with the expected fields"
+    method: GET
+    url: "{{base_url}}/orders/{{order_id}}"
+    query:
+      view: full
+    headers:
+      Authorization: "Bearer {{token}}"
+    expect:
+      status: 200
+      body_contains:
+        - '"status":"created"'
+      body_regex:
+        - '"sku":"SKU-TEA-01"'
+      json_path:
+        - path: "$.order.id"
+          equals: "{{order_id}}"
+        - path: "$.order.sku"
+          equals: "{{sku}}"
+        - path: "$.order.quantity"
+          equals: 2
+        - path: "$.order.customer_id"
+          equals: "{{user_id}}"
+  - id: cleanup_order
+    name: "Delete the synthetic order"
+    method: DELETE
+    url: "{{base_url}}/orders/{{order_id}}"
+    headers:
+      Authorization: "Bearer {{token}}"
+    always_run: true
+    expect:
+      status: 204

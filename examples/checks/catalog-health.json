@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "name": "catalog-health",
+  "description": "Follows a redirect and chains an extracted value into a second request.",
+  "interval_seconds": 30,
+  "timeout_seconds": 5,
+  "failure_threshold": 2,
+  "success_threshold": 1,
+  "follow_redirects": true,
+  "tags": ["shop", "edge"],
+  "variables": {
+    "base_url": "${JOURNEY_BASE_URL:-http://127.0.0.1:8089}"
+  },
+  "steps": [
+    {
+      "id": "redirected_health",
+      "name": "Legacy health URL redirects to the health endpoint",
+      "url": "{{base_url}}/redirect/health",
+      "expect": {
+        "status": 200,
+        "body_contains": ["\"status\":\"ok\""],
+        "body_regex": ["\"service\":\"[a-z-]+\""],
+        "json_path": [
+          {"path": "$.status", "equals": "ok"},
+          {"path": "$.version", "type": "string"}
+        ]
+      },
+      "extract": [
+        {"name": "service_name", "from": "json_path", "path": "$.service"}
+      ]
+    },
+    {
+      "id": "service_matches",
+      "name": "Service name is stable across requests",
+      "url": "{{base_url}}/health",
+      "headers": {"X-Checked-By": "journeywatch"},
+      "expect": {
+        "status": 200,
+        "json_path": [
+          {"path": "$.service", "equals": "{{service_name}}"},
+          {"path": "$.status", "equals": "ok"}
+        ]
+      },
+      "extract": [
+        {"name": "request_id", "from": "header", "header": "X-Request-Id"}
+      ]
+    }
+  ]
+}

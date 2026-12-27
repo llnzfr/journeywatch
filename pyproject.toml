@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "journeywatch"
+version = "1.0.0"
+description = "Local-first synthetic monitoring for multi-step HTTP journeys: checks as code, chained variables, SQLite history, dashboard and signed webhook alerts"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "llnzfr"}]
+keywords = ["synthetic-monitoring", "uptime", "http", "sqlite", "webhook", "local-first"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: System :: Monitoring",
+  "Topic :: System :: Networking :: Monitoring",
+]
+
+[project.scripts]
+journeywatch = "journeywatch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,14 @@
+{
+  "database": "journeywatch.db",
+  "host": "127.0.0.1",
+  "port": 8765,
+  "jitter_fraction": 0.1,
+  "max_workers": 4,
+  "reload_seconds": 5,
+  "retention_days": 30,
+  "webhook": {
+    "url": "${ALERT_WEBHOOK_URL}",
+    "secret_env": "ALERT_WEBHOOK_SECRET",
+    "timeout_seconds": 5
+  }
+}
