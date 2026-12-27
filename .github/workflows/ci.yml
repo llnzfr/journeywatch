@@ -44,12 +44,15 @@ jobs:
         run: |
           journeywatch --version
           journeywatch validate examples/checks
-          python examples/demo_api.py --port 18089 > /tmp/jw-demo.log 2>&1 &
+          python examples/demo_api.py --port 18089 > cli-smoke-api.log 2>&1 &
           DEMO_PID=$!
-          trap "kill $DEMO_PID 2>/dev/null || true" EXIT
-          sleep 1
-          JOURNEY_BASE_URL=http://127.0.0.1:18089 journeywatch test examples/checks --json > /tmp/jw-test.json
-          python -c "import json,sys; d=json.load(open('/tmp/jw-test.json')); assert d['ok'], d; print('journeys:', [r['result']['check'] for r in d['results']])"
-          JOURNEY_BASE_URL=http://127.0.0.1:18089 journeywatch run examples/checks --db /tmp/jw-ci.db --json > /tmp/jw-run.json
-          python -c "import json,sys; d=json.load(open('/tmp/jw-run.json')); assert d['ok'], d; print('states:', [(c['name'], c['status']) for c in d['checks']])"
-          journeywatch status --db /tmp/jw-ci.db
+          trap 'kill $DEMO_PID 2>/dev/null || true; rm -f cli-smoke-api.log cli-smoke-test.json cli-smoke-run.json cli-smoke.db*' EXIT
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            if curl -sf http://127.0.0.1:18089/health > /dev/null; then break; fi
+            sleep 0.5
+          done
+          JOURNEY_BASE_URL=http://127.0.0.1:18089 journeywatch test examples/checks --json > cli-smoke-test.json
+          python -c "import json; d=json.load(open('cli-smoke-test.json', encoding='utf-8')); assert d['ok'], d; print('journeys:', [r['result']['check'] for r in d['results']])"
+          JOURNEY_BASE_URL=http://127.0.0.1:18089 journeywatch run examples/checks --db cli-smoke.db --json > cli-smoke-run.json
+          python -c "import json; d=json.load(open('cli-smoke-run.json', encoding='utf-8')); assert d['ok'], d; print('states:', [(c['name'], c['status']) for c in d['checks']])"
+          journeywatch status --db cli-smoke.db
